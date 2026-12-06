@@ -374,7 +374,7 @@ header.hd.scrolled{
 .cta.xl svg{width:24px;height:24px;}
 .hero{
   position:relative;
-  z-index:4;
+  z-index:3;
   padding:clamp(40px,8vh,80px) clamp(20px,4vw,56px) clamp(60px,10vh,120px);
   max-width:1280px;
   margin:0 auto;
@@ -429,6 +429,7 @@ nav.toc{
   border-bottom:1px solid var(--line);
   background:#080605;
   box-shadow:0 0 0 100vmax #080605;
+  clip-path:inset(0 -100vmax);
 }
 .toc-lbl{
   font-family:var(--font-mono);
@@ -928,77 +929,6 @@ footer .d{color:var(--crimson);}
   color:var(--ink-mute);
   grid-column:1/-1;
 }
-.cookie-reward{
-  position:absolute;
-  right:-205px;
-  top:50%;
-  transform:translateY(-50%);
-  z-index:80;
-}
-.cookie-trigger{
-  display:grid;
-  place-items:center;
-  width:58px;
-  height:58px;
-  border:1px solid var(--line-strong);
-  border-radius:50%;
-  background:#17100d;
-  color:var(--ink);
-  font-size:30px;
-  cursor:pointer;
-  box-shadow:0 8px 24px rgba(0,0,0,.45);
-  transition:transform .18s ease,border-color .18s ease;
-}
-.cookie-trigger:hover,
-.cookie-trigger:focus-visible{
-  transform:translateY(-3px) rotate(-8deg);
-  border-color:var(--crimson-soft);
-}
-.cookie-message{
-  position:absolute;
-  right:calc(100% + 12px);
-  bottom:0;
-  width:min(320px,calc(100vw - 100px));
-  padding:18px;
-  border:1px solid var(--line-strong);
-  border-radius:12px;
-  background:rgba(12,9,7,.98);
-  box-shadow:0 14px 36px rgba(0,0,0,.55);
-}
-.cookie-message[hidden]{display:none;}
-.cookie-message p{
-  margin:0 28px 12px 0;
-  color:var(--ink);
-  font-size:14px;
-  line-height:1.6;
-}
-.cookie-code{
-  display:inline-block;
-  padding:7px 11px;
-  border:1px solid rgba(217,69,69,.45);
-  border-radius:6px;
-  background:rgba(180,31,31,.14);
-  color:#fff;
-  font-family:var(--font-mono);
-  font-size:18px;
-  font-weight:700;
-  letter-spacing:.16em;
-}
-.cookie-dismiss{
-  position:absolute;
-  top:10px;
-  right:10px;
-  width:28px;
-  height:28px;
-  border:0;
-  border-radius:6px;
-  background:transparent;
-  color:var(--ink-dim);
-  font-size:20px;
-  cursor:pointer;
-}
-.cookie-dismiss:hover,
-.cookie-dismiss:focus-visible{color:var(--ink);background:rgba(255,255,255,.08);}
 
 /* ===== MOBILE ===== */
 @media(max-width:880px){
@@ -1047,9 +977,7 @@ footer .d{color:var(--crimson);}
   }
   .lang-btns{gap:16px;}
   .btn-flag{width:28px;height:28px;}
-  .cookie-reward{right:16px;}
 }
-
 </style>
 </head>
 <body>
@@ -1101,7 +1029,7 @@ footer .d{color:var(--crimson);}
     <span class="l2">caption.gif</span>
   </h1>
   <p class="lead" id="hero-lead">
-    Jak dostałeś oficjalne zaproszenie na serwer caption.gif, to musisz przeczytać regulamin. Wejście na serwer oznacza pełną akceptację panujących zasad.
+    Przed dołączeniem do serwera caption.gif wymagane jest zapoznanie się z regulaminem. Wejście na serwer stanowi potwierdzenie akceptacji wszystkich zawartych w nim postanowień.
   </p>
   <div class="actions">
     <a class="cta read-rules" href="#tresc" id="btn-read-rules">Czytaj regulamin ↓</a>
@@ -1115,14 +1043,6 @@ footer .d{color:var(--crimson);}
     <li><a href="#system-kar"><span class="n">2.</span><span class="t" id="toc-sec2">System Kar.</span></a></li>
     <li><a href="#postanowienia-koncowe"><span class="n">3.</span><span class="t" id="toc-sec3">Postanowienia Końcowe.</span></a></li>
   </ol>
-  <div class="cookie-reward">
-    <button class="cookie-trigger" id="cookie-trigger" type="button" aria-label="Otwórz wiadomość z ciasteczka" aria-expanded="false" aria-controls="cookie-message">🍪</button>
-    <div class="cookie-message" id="cookie-message" role="dialog" aria-label="Wiadomość z ciasteczka" hidden>
-      <button class="cookie-dismiss" id="cookie-dismiss" type="button" aria-label="Zamknij wiadomość">×</button>
-      <p>Oznacz @bedil i napisz kod na ogólnym, a dostaniesz ciasteczko.</p>
-      <span class="cookie-code">Kod: BURGER</span>
-    </div>
-  </div>
 </nav>
 
 <section class="content" id="tresc">
@@ -1213,8 +1133,6 @@ footer .d{color:var(--crimson);}
   </div>
 </div>
 
-
-
 <div class="toggle-wrapper">
   <button class="btn-toggle-geo" id="toggle-geo-btn" type="button">Wyłącz geometrię</button>
 </div>
@@ -1235,20 +1153,6 @@ footer .d{color:var(--crimson);}
 </main>
 
 <script>
-const cookieTrigger = document.getElementById("cookie-trigger");
-const cookieMessage = document.getElementById("cookie-message");
-const cookieDismiss = document.getElementById("cookie-dismiss");
-
-function setCookieMessageOpen(isOpen){
-  cookieMessage.hidden = !isOpen;
-  cookieTrigger.setAttribute("aria-expanded", String(isOpen));
-}
-
-cookieTrigger.addEventListener("click", () => {
-  setCookieMessageOpen(cookieMessage.hidden);
-});
-cookieDismiss.addEventListener("click", () => setCookieMessageOpen(false));
-
 const hd = document.getElementById("hd");
 window.addEventListener("scroll", () => {
   hd.classList.toggle("scrolled", window.scrollY > 30);
@@ -1359,7 +1263,7 @@ const translations = {
   pl: {
     title: "Regulamin — caption.gif",
     hero_title_l1: "REGULAMIN",
-    hero_lead: "Jak dostałeś oficjalne zaproszenie na serwer caption.gif, to musisz przeczytać regulamin. Wejście na serwer oznacza pełną akceptację panujących zasad.",
+    hero_lead: "Przed dołączeniem do serwera caption.gif wymagane jest zapoznanie się z regulaminem. Wejście na serwer stanowi potwierdzenie akceptacji wszystkich zawartych w nim postanowień.",
     btn_read_rules: "Czytaj regulamin ↓",
     toc_label: "SPIS&nbsp;TREŚCI",
     toc_sec1: "Zasady Ogólne.",
@@ -1402,6 +1306,7 @@ const translations = {
     login_btn: "ZALOGUJ SIĘ",
     nav_regulamin: "Regulamin",
     nav_q: "Ranking",
+    nav_game: "???",
     updates_title: "Historia aktualizacji",
     update_0_1_0_1: "Dodano górne menu: Regulamin, i ???.",
     update_0_1_0_2: "Usunięto pierwszy przycisk Discorda i starą minigrę.",
@@ -1410,7 +1315,7 @@ const translations = {
     update_0_2_0_1: "Dodano możliwość głosowania + / - na uczestników.",
     update_0_2_0_2: "Dodano logowanie na serwer za pomocą Discord.",
     ranking_title: "Ranking uczestników",
-    ranking_sub: "Jeden głos co 24h — wybierz jedną osobę na + i jedną na −",
+    ranking_sub: "Jeden głos co 24h — wybierz jedną osobę na + i jedną na −"
   },
   ua: {
     title: "Правила — caption.gif",
@@ -1458,6 +1363,7 @@ const translations = {
     login_btn: "УВІЙТИ",
     nav_regulamin: "Правила",
     nav_q: "Рейтинг",
+    nav_game: "???",
     updates_title: "Історія оновлень",
     update_0_1_0_1: "Додано верхнє меню: Правила, ???.",
     update_0_1_0_2: "Видалено першу кнопку Discord і стару мінігру.",
@@ -1466,7 +1372,7 @@ const translations = {
     update_0_2_0_1: "Додано можливість голосування + / - за учасників.",
     update_0_2_0_2: "Додано вхід на сервер через Discord.",
     ranking_title: "Рейтинг учасників",
-    ranking_sub: "Один голос кожні 24 год — обери одного учасника на + і одного на −",
+    ranking_sub: "Один голос кожні 24 год — обери одного учасника на + і одного на −"
   }
 };
 
@@ -1515,6 +1421,7 @@ function setLanguage(lang){
 
   document.getElementById("nav-regulamin").textContent = t.nav_regulamin;
   document.getElementById("nav-q").textContent = t.nav_q;
+  document.getElementById("nav-game").textContent = t.nav_game;
   document.getElementById("updates-title").textContent = t.updates_title;
   document.getElementById("update-1").textContent = t.update_0_1_0_1;
   document.getElementById("update-2").textContent = t.update_0_1_0_2;
@@ -1644,26 +1551,26 @@ function fmtCountdown(ms){
 
 function startVoteCountdown(nextVoteAtIso){
   const timerEl = document.getElementById("ranking-vote-timer");
-  const confirmBtn = document.getElementById("btn-confirm-vote");
-  const picksEl = document.getElementById("ranking-picks");
-  if(voteCountdownInterval) clearInterval(voteCountdownInterval);
+  if(voteCountdownInterval){
+    clearInterval(voteCountdownInterval);
+    voteCountdownInterval = null;
+  }
   const target = new Date(nextVoteAtIso).getTime();
 
   function tick(){
     const remaining = target - Date.now();
     if(remaining <= 0){
-      clearInterval(voteCountdownInterval);
+      if(voteCountdownInterval) clearInterval(voteCountdownInterval);
+      voteCountdownInterval = null;
       timerEl.hidden = true;
-      picksEl.textContent = "Możesz teraz zagłosować — wybierz + i −.";
-      confirmBtn.disabled = true;
-      confirmBtn.hidden = false;
-      return;
+      loadRanking();
+      return false;
     }
     timerEl.hidden = false;
     timerEl.innerHTML = `Kolejny głos za: <b>${fmtCountdown(remaining)}</b>`;
+    return true;
   }
-  tick();
-  voteCountdownInterval = setInterval(tick, 1000);
+  if(tick()) voteCountdownInterval = setInterval(tick, 1000);
 }
 
 function updatePicksBar(){
@@ -1739,6 +1646,7 @@ async function loadRanking(){
     // Jeśli backend zwraca info o blokadzie 24h (np. {can_vote:false, next_vote_at:"..."}),
     // pokazujemy timer i chowamy przyciski głosowania zamiast selekcji par.
     if(currentUserId && data.can_vote === false && data.next_vote_at){
+      bar.hidden = false;
       grid.querySelectorAll(".vote-buttons").forEach(el => el.style.display = "none");
       startVoteCountdown(data.next_vote_at);
     } else if(currentUserId){
@@ -1892,9 +1800,6 @@ rankingModalClose.addEventListener("click", closeRankingModal);
 rankingOverlay.addEventListener("click", (e) => {
   if(e.target === rankingOverlay) closeRankingModal();
 });
-
-
-
 document.addEventListener("keydown", (e) => {
   if(e.key === "Escape" && !rankingOverlay.hidden) closeRankingModal();
 });
